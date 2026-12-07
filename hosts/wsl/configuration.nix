@@ -15,7 +15,7 @@
     enable = true;
     defaultUser = "stefan";
 
-    ssh-agent.enable = true;
+    ssh-agent.enable = false;
     interop = {
       includePath = true;
       register = true;
