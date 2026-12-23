@@ -1,10 +1,15 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
+
+let
+  vscodeAuto = pkgs.writeShellScriptBin "vscode-auto" (
+    builtins.readFile ../../scripts/vscode-auto.sh
+  );
+in
 
 {
 
   environment.variables = {
     NXCONFIG = lib.mkDefault (toString /home/stefan/nixos-config);
-    NXCONFIG_STORE = toString ../..;
   };
 
   home-manager.users.stefan = {
@@ -22,7 +27,7 @@
       nxr = "sudo nixos-rebuild switch --flake \$NXCONFIG#\$HOSTNAME";
       nxu = "nix flake update --flake \$NXCONFIG";
       nxd = "nix develop";
-      nxc = "bash \$NXCONFIG_STORE/scripts/vscode-auto.sh";
+      nxc = "${vscodeAuto}/bin/vscode-auto";
       nxe = "code \$NXCONFIG";
     };
   };
